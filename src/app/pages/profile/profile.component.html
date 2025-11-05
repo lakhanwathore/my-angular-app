@@ -1,0 +1,12 @@
+<div class="profile-container" *ngIf="userData; else guest">
+  <h2>👤 My Profile</h2>
+  <mat-card>
+    <p><strong>Mobile:</strong> {{ userData.mobile }}</p>
+    <p><strong>Email:</strong> {{ userData.email }}</p>
+    <p><strong>Role:</strong> {{ userData.role || 'User' }}</p>
+  </mat-card>
+</div>
+
+<ng-template #guest>
+  <p>Please log in to view your profile.</p>
+</ng-template>

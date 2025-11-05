@@ -1,0 +1,21 @@
+<mat-card class="auth-card">
+  <h2>Login</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    <mat-form-field appearance="outline">
+      <mat-label>Mobile</mat-label>
+      <input matInput formControlName="mobile" placeholder="Enter mobile number" />
+      <mat-error *ngIf="loginForm.get('mobile')?.hasError('required')">Required</mat-error>
+      <mat-error *ngIf="loginForm.get('mobile')?.hasError('pattern')">Invalid number</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" />
+      <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Required</mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" [disabled]="loading">Login</button>
+    <mat-spinner *ngIf="loading" diameter="30"></mat-spinner>
+  </form><br>
+  <p>Don’t have an account? <a routerLink="/auth/register">Register</a></p>
+</mat-card>

@@ -1,0 +1,15 @@
+
+
+<div class="container">
+  <mat-card *ngIf="product" class="detail-card">
+    <img mat-card-image [src]="product.image" [alt]="product.name">
+    <mat-card-content>
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.description }}</p>
+      <h3>Price: ₹{{ product.price }}</h3>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="accent">Add to Cart</button>
+    </mat-card-actions>
+  </mat-card>
+</div>

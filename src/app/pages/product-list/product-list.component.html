@@ -1,0 +1,62 @@
+<!-- ✅ Main Container -->
+<div class="container">
+
+  <h2 *ngIf="selectedCategory; else allProducts">
+    {{ selectedCategory }} Products
+  </h2>
+  <ng-template #allProducts>
+    <h2>All Products</h2>
+  </ng-template>
+
+  <p *ngIf="isLoggedIn; else guestGreeting">
+    Welcome back, {{ userName }} 👋 <br />
+    Explore our latest {{ selectedCategory || 'products' }}.
+  </p>
+
+  <ng-template #guestGreeting>
+    Welcome, Guest 👋 <br />
+    Please log in to enjoy a personalized experience.
+  </ng-template>
+
+  <!-- ✅ Product Grid -->
+  <div class="product-grid">
+    <mat-card *ngFor="let item of filteredProducts" class="product-card">
+      <img
+        mat-card-image
+        [src]="item.image"
+        [alt]="item.name"
+        (click)="viewDetails(item)"
+        style="cursor:pointer;"
+      />
+
+      <mat-card-content>
+        <h3 (click)="viewDetails(item)" style="cursor:pointer;">
+          {{ item.name }}
+        </h3>
+        <p>₹{{ item.price }}</p>
+      </mat-card-content>
+
+      <mat-card-actions class="action-buttons">
+
+        <!-- 🟣 Add to Cart -->
+        <button
+          mat-raised-button
+          color="accent"
+          (click)="addToCart(item); $event.stopPropagation();"
+        >
+          Add to Cart
+        </button>
+
+        <!-- 🟢 Buy Now -->
+        <button
+          mat-stroked-button
+          color="primary"
+          (click)="buyNow(item); $event.stopPropagation();"
+        >
+          Buy Now
+        </button>
+
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

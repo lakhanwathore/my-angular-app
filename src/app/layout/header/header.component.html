@@ -1,0 +1,73 @@
+<!-- ✅ Full Header Wrapper -->
+<div class="header-wrapper">
+
+  <!-- ✅ Top Toolbar -->
+  <mat-toolbar color="primary" class="header">
+    <!-- 🌐 Mobile Menu Button -->
+    <button mat-icon-button class="mobile-menu-btn" (click)="toggleMenu()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <!-- 🏪 Logo -->
+    <span class="logo">🛍️ RamLakhan Store</span>
+
+    <span class="spacer"></span>
+
+    <!-- 🔹 Common Buttons for Everyone -->
+    <ng-container>
+      <button mat-button routerLink="/home">Home</button>
+      <button mat-button routerLink="/product-list">Products</button>
+      <button mat-button routerLink="/about">About</button>
+
+      <!-- 🛒 Cart Button (Visible for all users) -->
+      <button mat-button routerLink="/cart">
+        Cart
+        <span *ngIf="cartCount > 0">({{ cartCount }})</span>
+      </button>
+    </ng-container>
+
+    <!-- 🔹 Guest Actions -->
+    <ng-container *ngIf="!isLoggedIn">
+      <button mat-button routerLink="/auth/login">Login</button>
+      <button mat-button routerLink="/auth/register">Register</button>
+    </ng-container>
+
+    <!-- 🔹 Logged-in User Actions -->
+    <ng-container *ngIf="isLoggedIn">
+      <button mat-button routerLink="/orders">Orders</button>
+      <button mat-button routerLink="/profile">Profile</button>
+      <button mat-stroked-button color="warn" (click)="logout()">Logout</button>
+    </ng-container>
+  </mat-toolbar>
+
+  <!-- ✅ Desktop Category Bar -->
+  <div class="category-bar" *ngIf="!isMobileMenuOpen">
+    <ul class="menu">
+      <li
+        *ngFor="let cat of categories"
+        class="menu-item"
+        (mouseenter)="activeCategory = cat.name"
+        (mouseleave)="activeCategory = ''"
+      >
+        <span>{{ cat.name }}</span>
+
+        <!-- ✅ Submenu: only show on hover -->
+        <ul class="submenu" *ngIf="activeCategory === cat.name">
+          <li
+            *ngFor="let sub of cat.subcategories"
+            [class.active]="sub === selectedSubCategory"
+          >
+            <a
+              href="javascript:void(0)"
+              (click)="onCategorySelect(sub)"
+            >
+              {{ sub }}
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 🚫 Mobile Category Drawer Removed -->
+</div>

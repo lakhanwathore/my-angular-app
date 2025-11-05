@@ -1,0 +1,40 @@
+/* ✅ Product Grid Layout */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* responsive grid */
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ✅ Product Card */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden; /* ensures image corners follow card rounding */
+  background-color: #fff;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ✅ Product Images (Grid View) */
+.product-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* maintains aspect ratio */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ✅ Product Detail Page Image (Single Item View) */
+.detail-card img {
+  width: 250px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  margin-bottom: 15px;
+}

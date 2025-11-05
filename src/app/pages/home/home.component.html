@@ -1,0 +1,36 @@
+
+
+<!-- 🖼️ Hero Banner -->
+<div class="home-content">
+  <section class="hero">
+    <h1>Welcome to RamLakhan eStore</h1>
+    <p>Your one-stop shop for electronics and more!</p>
+    <!-- <button mat-raised-button color="primary" routerLink="/product-list">Shop Now</button> -->
+     <button mat-raised-button color="primary" (click)="goToProducts()">Shop Now</button>
+    
+  </section>
+
+  <!-- 🛒 Featured Categories -->
+  <section class="categories">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category-card" *ngFor="let cat of categories" (click)="goToProducts(cat.name)">
+        <img [src]="cat.image" alt="{{ cat.name }}">
+        <h3>{{ cat.name }}</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧾 Featured Products -->
+  <section class="featured">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+      <div class="product-card" *ngFor="let product of products">
+        <img [src]="product.image" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>₹{{ product.price }}</p>
+        <!-- <button mat-raised-button color="accent">Add to Cart</button> -->
+      </div>
+    </div>
+  </section>
+</div>
