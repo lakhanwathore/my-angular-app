@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/services/auth.service';
 import { CartService } from 'src/app/services/cart.service';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs';
+
 
 @Component({
   selector: 'app-header',
@@ -14,6 +16,8 @@ export class HeaderComponent implements OnInit {
   activeCategory = '';
   selectedSubCategory: string = '';
   isMobileMenuOpen = false;
+  showCategoryBar = true;
+  searchQuery = '';
 
   // 🧩 Categories with subcategories
   categories = [
@@ -52,6 +56,10 @@ export class HeaderComponent implements OnInit {
     {
       name: 'Scooters',
       subcategories: ['Electric Scooters', 'Gearless Scooters']
+    },
+    {
+      name: 'Books',
+      subcategories: ['Fiction', 'Non-Fiction', 'Educational', 'Comics']
     }
   ];
 
@@ -60,7 +68,7 @@ export class HeaderComponent implements OnInit {
     private cart: CartService,
     private router: Router,
     private route: ActivatedRoute
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // 🔹 Watch login state
@@ -77,6 +85,21 @@ export class HeaderComponent implements OnInit {
     this.route.queryParams.subscribe(params => {
       this.selectedSubCategory = params['category'] || '';
     });
+
+    // ✅ Hide category bar on specific routes
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: any) => {
+        const hiddenRoutes = [
+          '/auth/login',
+          '/auth/register',
+          '/orders',
+          '/profile'
+        ];
+        this.showCategoryBar = !hiddenRoutes.some(route =>
+          event.url.startsWith(route)
+        );
+      });
   }
 
   // ✅ Logout
@@ -95,11 +118,22 @@ export class HeaderComponent implements OnInit {
   }
 
   // ✅ Handle subcategory click (no full reload)
-  onCategorySelect(sub: string) {
-    this.selectedSubCategory = sub;
-    this.router.navigate(['/product-list'], {
-      queryParams: { category: sub },
-      queryParamsHandling: 'merge' // keeps route active, avoids re-render
-    });
+  onCategorySelect(category: string, subcategory?: string) {
+    if (subcategory) {
+      this.router.navigate(['/product-list'], {
+        queryParams: { category, subcategory }
+      });
+    } else {
+      this.router.navigate(['/product-list'], {
+        queryParams: { category }
+      });
+    }
+  }
+
+  onSearch() {
+    if (this.searchQuery.trim()) {
+      // Navigate to product list with search query as parameter
+      this.router.navigate(['/product-list'], { queryParams: { search: this.searchQuery } });
+    }
   }
 }

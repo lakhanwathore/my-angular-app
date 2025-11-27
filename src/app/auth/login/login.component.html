@@ -4,8 +4,8 @@
     <mat-form-field appearance="outline">
       <mat-label>Mobile</mat-label>
       <input matInput formControlName="mobile" placeholder="Enter mobile number" />
-      <mat-error *ngIf="loginForm.get('mobile')?.hasError('required')">Required</mat-error>
-      <mat-error *ngIf="loginForm.get('mobile')?.hasError('pattern')">Invalid number</mat-error>
+      <mat-error *ngIf="loginForm.get('mobile')?.hasError('Please Enter Mobile Number')">Required</mat-error>
+      <mat-error *ngIf="loginForm.get('mobile')?.hasError('Please Enter Valid Mobile Number')">Invalid number</mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline">

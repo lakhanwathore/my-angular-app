@@ -9,15 +9,23 @@
     </button>
 
     <!-- 🏪 Logo -->
-    <span class="logo">🛍️ RamLakhan Store</span>
+    <span class="logo" routerLink="/home">🛍️ RamLakhan Store</span>
+    <span class="spacer"></span>
+    <!-- 🔍 Search Box -->
+    <div class="search-bar">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input type="text" placeholder="Search products..." [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" />
+      <button mat-raised-button color="primary" (click)="onSearch()">Search</button>
+    </div>
 
+    <!-- ✅ Spacer pushes everything after it to the right -->
     <span class="spacer"></span>
 
     <!-- 🔹 Common Buttons for Everyone -->
     <ng-container>
       <button mat-button routerLink="/home">Home</button>
       <button mat-button routerLink="/product-list">Products</button>
-      <button mat-button routerLink="/about">About</button>
+      <!-- <button mat-button routerLink="/about">About</button> -->
 
       <!-- 🛒 Cart Button (Visible for all users) -->
       <button mat-button routerLink="/cart">
@@ -41,26 +49,16 @@
   </mat-toolbar>
 
   <!-- ✅ Desktop Category Bar -->
-  <div class="category-bar" *ngIf="!isMobileMenuOpen">
+  <div class="category-bar" *ngIf="!isMobileMenuOpen && showCategoryBar">
     <ul class="menu">
-      <li
-        *ngFor="let cat of categories"
-        class="menu-item"
-        (mouseenter)="activeCategory = cat.name"
-        (mouseleave)="activeCategory = ''"
-      >
+      <li *ngFor="let cat of categories" class="menu-item" (mouseenter)="activeCategory = cat.name"
+        (mouseleave)="activeCategory = ''">
         <span>{{ cat.name }}</span>
 
         <!-- ✅ Submenu: only show on hover -->
         <ul class="submenu" *ngIf="activeCategory === cat.name">
-          <li
-            *ngFor="let sub of cat.subcategories"
-            [class.active]="sub === selectedSubCategory"
-          >
-            <a
-              href="javascript:void(0)"
-              (click)="onCategorySelect(sub)"
-            >
+          <li *ngFor="let sub of cat.subcategories" [class.active]="sub === selectedSubCategory">
+            <a href="javascript:void(0)" (click)="onCategorySelect(cat.name, sub)">
               {{ sub }}
             </a>
           </li>
@@ -68,6 +66,4 @@
       </li>
     </ul>
   </div>
-
-  <!-- 🚫 Mobile Category Drawer Removed -->
 </div>

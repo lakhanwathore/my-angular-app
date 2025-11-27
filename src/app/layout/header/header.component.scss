@@ -1,22 +1,97 @@
-/* ✅ Header Wrapper */
 .header-wrapper {
   width: 100%;
   font-family: 'Roboto', sans-serif;
   background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 
-  /* ✅ Top Navbar */
-  .navbar {
+  &.scrolled {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    transition: box-shadow 0.3s ease-in-out;
+  }
+
+  /* ✅ TOP NAVBAR */
+  .header {
     display: flex;
     align-items: center;
+    background: #1976d2;
+    color: #fff;
+    height: 64px;
     padding: 0 1rem;
+    transition: all 0.3s ease;
 
     .logo {
       font-weight: 600;
       font-size: 1.4rem;
       color: #fff;
       cursor: pointer;
-      user-select: none;
+      text-decoration: none;
+
+      &:hover {
+        color: #bbdefb;
+      }
+    }
+
+    /* 🔍 Elegant Search Bar */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-left: 1.5rem;
+      transition: all 0.3s ease;
+      width: 250px;
+
+      /* 🔍 Icon */
+      .search-icon {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 22px;
+      }
+
+      input {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #fff;
+        width: 100%;
+        font-size: 0.95rem;
+        font-weight: 400;
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.7);
+        }
+      }
+
+      button {
+        font-size: 0.85rem;
+        font-weight: 500;
+        padding: 0 14px;
+        height: 34px;
+        background: #fff;
+        color: #1976d2;
+        border-radius: 20px;
+        text-transform: none;
+        transition: all 0.25s ease;
+
+        &:hover {
+          background: #e3f2fd;
+          transform: scale(1.05);
+        }
+      }
+
+      /* ✅ On Focus - Smooth Expansion */
+      &:focus-within {
+        background: rgba(255, 255, 255, 0.25);
+        width: 320px;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
     }
 
     .spacer {
@@ -35,12 +110,12 @@
     }
 
     .mobile-menu-btn {
-      display: none; // Hidden on desktop
+      display: none;
       color: #fff;
     }
   }
 
-  /* ✅ Category Bar (Desktop) */
+  /* ✅ CATEGORY BAR */
   .category-bar {
     background-color: #f8f9fa;
     border-top: 1px solid #e0e0e0;
@@ -50,7 +125,6 @@
     .menu {
       display: flex;
       justify-content: center;
-      align-items: center;
       list-style: none;
       margin: 0;
       padding: 0;
@@ -61,18 +135,21 @@
         font-weight: 500;
         color: #333;
         cursor: pointer;
-        transition: color 0.2s ease;
+        transition: color 0.25s ease;
 
         span {
           display: inline-block;
           padding: 4px 6px;
+          border-radius: 4px;
+          transition: all 0.2s ease;
         }
 
-        &:hover {
+        &:hover > span {
           color: #1976d2;
+          background-color: rgba(25, 118, 210, 0.1);
         }
 
-        /* ✅ Submenu (Dropdown) */
+        /* ✅ Submenu */
         .submenu {
           position: absolute;
           top: 100%;
@@ -81,29 +158,29 @@
           border-radius: 6px;
           list-style: none;
           box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-          display: none;
+          display: block;
           padding: 0.5rem 0;
           min-width: 180px;
-          z-index: 100;
-          animation: slideDown 0.25s ease-out;
+          opacity: 0;
+          transform: translateY(-8px);
+          pointer-events: none;
+          transition: all 0.25s ease;
 
           li {
             padding: 8px 16px;
-            white-space: nowrap;
-            transition: background-color 0.2s, color 0.2s;
 
             a {
               text-decoration: none;
               color: #333;
               font-size: 0.9rem;
               display: block;
+              transition: color 0.2s ease;
 
               &:hover {
                 color: #1976d2;
               }
             }
 
-            /* ✅ Highlight active subcategory */
             &.active a {
               color: #1976d2;
               font-weight: 600;
@@ -115,115 +192,53 @@
           }
         }
 
-        /* ✅ Show submenu smoothly on hover */
         &:hover .submenu {
-          display: block;
-          animation: slideDown 0.25s ease-out;
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: auto;
         }
       }
     }
   }
 
-  /* ✅ Animation for submenu dropdown */
-  @keyframes slideDown {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* ✅ Mobile Drawer (optional — currently disabled) */
-  .mobile-category-drawer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 80%;
-    max-width: 320px;
-    height: 100%;
-    background: #fff;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.25);
-    z-index: 200;
-    transform: translateX(0);
-    transition: transform 0.3s ease;
-
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem;
-      background: #1976d2;
-      color: #fff;
-
-      span {
-        font-weight: 600;
-        font-size: 1.1rem;
-      }
-
-      button {
-        color: #fff;
-      }
-    }
-
-    .mobile-menu {
-      list-style: none;
-      padding: 1rem;
-      margin: 0;
-
-      li {
-        margin-bottom: 1rem;
-
-        strong {
-          display: block;
-          font-size: 1rem;
-          margin-bottom: 0.3rem;
-          color: #333;
-        }
-
-        ul {
-          list-style: none;
-          padding-left: 1rem;
-          margin: 0;
-
-          li {
-            margin: 0.3rem 0;
-
-            a {
-              text-decoration: none;
-              color: #1976d2;
-              font-size: 0.95rem;
-
-              &:hover {
-                text-decoration: underline;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-
-  /* ✅ Responsive Styles */
+  /* ✅ Responsive Design */
   @media (max-width: 992px) {
-    .navbar {
+    .header {
+      flex-wrap: wrap;
+
       .mobile-menu-btn {
         display: inline-flex;
+      }
+
+      button[mat-button] {
+        display: none;
       }
 
       .logo {
         font-size: 1.2rem;
       }
 
-      button[mat-button] {
-        display: none; // Hide top buttons on mobile
+      /* 🔍 Responsive Search Bar */
+      .search-bar {
+        width: 100%;
+        margin: 8px 0;
+        border-radius: 8px;
+        padding: 6px 12px;
+
+        input {
+          color: #fff;
+          width: 100%;
+        }
+
+        button {
+          height: 32px;
+          font-size: 0.8rem;
+        }
       }
     }
 
     .category-bar {
-      display: none; // Hide desktop menu on mobile
+      display: none;
     }
   }
 }

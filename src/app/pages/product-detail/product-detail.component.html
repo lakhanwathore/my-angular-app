@@ -1,15 +1,103 @@
+<ng-template #notFound>
+  <p class="text-center text-gray-500 mt-10">😔 Product not found.</p>
+</ng-template>
 
+<div *ngIf="product; else notFound" class="product-detail-container">
 
-<div class="container">
-  <mat-card *ngIf="product" class="detail-card">
-    <img mat-card-image [src]="product.image" [alt]="product.name">
-    <mat-card-content>
-      <h2>{{ product.name }}</h2>
-      <p>{{ product.description }}</p>
-      <h3>Price: ₹{{ product.price }}</h3>
-    </mat-card-content>
-    <mat-card-actions>
-      <button mat-raised-button color="accent">Add to Cart</button>
-    </mat-card-actions>
+  <!-- Product Image & Summary -->
+  <div class="product-top-section">
+    <div class="product-image-gallery">
+      <img [src]="product.image" [alt]="product.name" class="main-product-image" />
+    </div>
+
+    <div class="product-info">
+      <h1 class="product-title">{{ product.name }}</h1>
+      <p class="product-subtitle">{{ product.category }} → {{ product.subcategory }}</p>
+
+      <!-- Ratings -->
+      <div class="product-rating">
+        ⭐⭐⭐⭐☆ <span>({{ product.rating || 4.5 }}/5) • 1243 Ratings</span>
+      </div>
+
+      <!-- ✅ Dynamic Price -->
+      <div class="product-price">
+        <h2>₹{{ product.price | number }}</h2>
+        <span class="old-price">₹{{ oldPrice | number }}</span>
+        <span class="discount">({{ discountPercentage }}% OFF)</span>
+      </div>
+
+      <!-- ✅ Dynamic Highlights -->
+      <h3 *ngIf="product.highlights?.length">Key Highlights</h3>
+      <ul class="product-highlights" *ngIf="product.highlights?.length; else noHighlights">
+        <li *ngFor="let point of product.highlights">{{ point }}</li>
+      </ul>
+      <ng-template #noHighlights>
+        <p class="text-gray-500">No highlights available for this product.</p>
+      </ng-template>
+
+      <!-- Buttons -->
+      <div class="product-buttons">
+        <button mat-raised-button color="accent" (click)="addToCart()">🛒 Add to Cart</button>
+        <button mat-flat-button color="primary" (click)="buyNow()">⚡ Buy Now</button>
+      </div>
+
+      <!-- ✅ Delivery -->
+      <div class="delivery-section">
+        <p>✅ In Stock</p>
+        <p>🚚 Free Delivery by <strong>14 Nov 2025</strong></p>
+
+        <div class="pincode-wrapper">
+          <label>📍 Deliver to:</label>
+          <input
+            type="text"
+            placeholder="Enter Pincode"
+            [(ngModel)]="enteredPincode"
+            maxlength="6"
+            class="pincode-input"
+          />
+          <button mat-stroked-button color="primary" (click)="verifyPincode()">Verify</button>
+        </div>
+
+        <p
+          *ngIf="pincodeMessage"
+          [ngClass]="{ 'success-msg': pincodeAvailable, 'error-msg': !pincodeAvailable }"
+        >
+          {{ pincodeMessage }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Dynamic Description -->
+  <mat-card class="product-description" *ngIf="product.description">
+    <h2>Description</h2>
+    <p>{{ product.description }}</p>
   </mat-card>
+
+  <!-- ✅ Dynamic Specifications -->
+  <mat-card class="product-specs" *ngIf="product.specifications">
+    <h2>Specifications</h2>
+    <table>
+      <tr *ngFor="let spec of objectKeys(product.specifications)">
+        <td>{{ spec }}</td>
+        <td>{{ product.specifications[spec] }}</td>
+      </tr>
+    </table>
+  </mat-card>
+
+  <!-- ✅ Dynamic Reviews -->
+  <mat-card class="product-reviews" *ngIf="product.reviews?.length">
+    <h2>Customer Reviews</h2>
+    <div *ngFor="let review of product.reviews">
+      <p><strong>{{ review.name }}</strong> ⭐{{ review.rating }} — “{{ review.comment }}”</p>
+    </div>
+    <button mat-button color="primary">Write a Review</button>
+  </mat-card>
+
+  <!-- Back Button -->
+  <div class="back-section">
+    <button mat-button color="warn" routerLink="/product-list">
+      ⬅ Back to Products
+    </button>
+  </div>
 </div>

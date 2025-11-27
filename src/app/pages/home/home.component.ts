@@ -17,15 +17,17 @@ export class HomeComponent {
   
 
   categories = [
-    { name: 'Electronics', image: 'assets/images/mobile.jpg' },
-    { name: 'Sports', image: 'assets/images/laptop.jpg' },
-    { name: 'Furniture', image: 'assets/images/accessories.jpg' },
-    { name: "Men's Wear", image: 'assets/images/mobile.jpg' },
-    { name: "Women's Wear", image: 'assets/images/laptop.jpg' },
-    { name: 'Child Wear', image: 'assets/images/laptop.jpg' },
-    { name: 'Shoes', image: 'assets/images/laptop.jpg' },
-    { name: 'Jackets', image: 'assets/images/laptop.jpg' },
-    { name: 'Scoot', image: 'assets/images/laptop.jpg' }
+    { name: 'Electronics', image: 'assets/images/Electronics.jpg' },
+    { name: 'Sports', image: 'assets/images/Sportsatm.jpg' },
+    { name: 'Furniture', image: 'assets/images/Furnitureatm.jpg' },
+    { name: "Men's Wear", image: 'assets/images/MensWearatm.jpg' },
+    { name: "Women's Wear", image: 'assets/images/WomensWearatm.jpg' },
+    { name: 'Child Wear', image: 'assets/images/ChildWearatm.jpg' },
+    { name: 'Shoes', image: 'assets/images/Shoesatm.jpg' },
+    { name: 'Jackets', image: 'assets/images/Jacketsatm.jpg' },
+    { name: 'Scooters', image: 'assets/images/Scootersatm.jpg' },
+    { name: 'Books', image: 'assets/images/Booksatm.jpg' },
+    
   ];
 
   products = [

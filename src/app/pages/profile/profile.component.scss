@@ -1,8 +1,80 @@
+/* 👤 Profile Page Styling */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa, #e4ebf7);
+  /* 🌈 light gradient background */
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* ✅ Profile Container */
 .profile-container {
-  max-width: 500px;
-  margin: 40px auto;
-  text-align: left;
+  max-width: 600px;
+  margin: 0 auto;
+  background: #8fe0e6;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  text-align: center;
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
   mat-card {
+    background: #fdfdfd;
     padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    p {
+      font-size: 1rem;
+      color: #444;
+      margin: 10px 0;
+
+      strong {
+        color: #1976d2;
+      }
+    }
+  }
+}
+
+/* 🚫 Guest Message */
+ng-template {
+  p {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    margin-top: 40px;
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+  .profile-container {
+    padding: 20px;
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    mat-card {
+      padding: 15px;
+
+      p {
+        font-size: 0.95rem;
+      }
+    }
   }
 }

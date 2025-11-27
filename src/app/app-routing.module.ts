@@ -7,6 +7,7 @@ import { CartComponent } from './pages/cart/cart.component';
 import { CheckoutComponent } from './pages/checkout/checkout.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { OrdersComponent } from './pages/orders/orders.component';
+import { OrderDetailsComponent } from './pages/order-details/order-details.component';
 
 const routes: Routes = [
   // ✅ Default redirect to home
@@ -20,6 +21,7 @@ const routes: Routes = [
   { path: 'checkout', component: CheckoutComponent },
   { path: 'profile', component: ProfileComponent },
   { path: 'orders', component: OrdersComponent },
+  { path: 'order-details', component: OrderDetailsComponent },
 
  // ✅ Auth routes are lazy-loaded under /auth
   { path: 'auth', loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule) },

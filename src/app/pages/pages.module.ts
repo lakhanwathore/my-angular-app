@@ -13,6 +13,7 @@ import { CheckoutComponent } from './checkout/checkout.component';
 import { SharedModule } from '../shared/shared.module';
 import { ProfileComponent } from './profile/profile.component';
 import { OrdersComponent } from './orders/orders.component';
+import { OrderDetailsComponent } from './order-details/order-details.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { OrdersComponent } from './orders/orders.component';
     CartComponent,
     CheckoutComponent,
     ProfileComponent,
-    OrdersComponent
+    OrdersComponent,
+    OrderDetailsComponent
   ],
   imports: [
     CommonModule,

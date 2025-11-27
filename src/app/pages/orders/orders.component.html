@@ -1,39 +1,47 @@
 <div class="orders-container">
   <h2>📦 My Orders</h2>
 
-  <!-- ✅ Show Orders if Available -->
   <div *ngIf="orders && orders.length > 0; else noOrders">
     <mat-card *ngFor="let order of orders" class="order-card">
+
+      <!-- 🔹 Header (ID + Status) -->
       <div class="order-header">
         <strong>Order #{{ order.id }}</strong>
-        <span class="status" [ngClass]="order.status.toLowerCase()">
-          {{ order.status }}
+        <span class="order-status" [ngClass]="order.status">
+          {{ order.status || 'Pending Payment' }}
         </span>
       </div>
 
+      <!-- 🔹 Order Summary -->
       <div class="order-details">
-        <p><strong>Date:</strong> {{ order.date | date: 'mediumDate' }}</p>
+        <p><strong>Date:</strong> {{ order.date }}</p>
         <p><strong>Total:</strong> ₹{{ order.total }}</p>
-        <p><strong>Items:</strong> {{ order.items?.length || 0 }}</p>
+        <p><strong>Items:</strong> {{ getItemCount(order.items) }}</p>
       </div>
 
+      <!-- 🔹 Product Preview -->
+      <div class="order-items-preview" *ngIf="order.items && order.items.length > 0">
+        <div *ngFor="let item of order.items" class="item-preview" (click)="openProduct(item)">
+          <img [src]="item.image" alt="{{ item.name }}" class="item-thumb" />
+          <span class="item-name">{{ item.name }}</span>
+        </div>
+      </div>
+
+      <!-- 🔹 Actions -->
       <div class="order-actions">
         <button mat-stroked-button color="primary" (click)="viewOrder(order)">
           View Details
         </button>
-        <button
-          mat-flat-button
-          color="warn"
-          *ngIf="order.status === 'Delivered'"
-          (click)="buyAgain(order)"
-        >
-          Buy Again
+
+        <button mat-flat-button color="accent" (click)="payNow(order)">
+          💳 Pay Now
         </button>
       </div>
+
     </mat-card>
   </div>
 
-  <!-- 🚫 No Orders Template -->
+  <!-- 🔹 No Orders Template -->
   <ng-template #noOrders>
     <div class="no-orders">
       <p>😔 You haven’t placed any orders yet.</p>

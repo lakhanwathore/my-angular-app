@@ -11,7 +11,7 @@ export class CartService {
 
   constructor() {}
 
-  /** ✅ Load cart data from localStorage (works for guests & logged-in users) */
+  /** ✅ Load cart data from localStorage */
   private loadCart(): any[] {
     const data = localStorage.getItem(this.storageKey);
     return data ? JSON.parse(data) : [];
@@ -27,7 +27,7 @@ export class CartService {
     return this.cartItemsSubject.value;
   }
 
-  /** ✅ Add a product (guest or logged-in) */
+  /** ✅ Add (or increment) product in cart */
   addToCart(product: any): void {
     const items = this.getCart();
     const existing = items.find(p => p.id === product.id);
@@ -40,23 +40,42 @@ export class CartService {
 
     this.saveCart(items);
     this.cartItemsSubject.next(items);
-    console.log('🛒 Cart updated:', items);
+    console.log('🛒 Added to cart:', items);
   }
 
-  /** ✅ Remove product from cart by ID */
+  /** ✅ Decrease quantity (remove if zero) */
+  decreaseQuantity(productId: number): void {
+    const items = this.getCart();
+    const existing = items.find(p => p.id === productId);
+
+    if (existing) {
+      existing.quantity -= 1;
+      if (existing.quantity <= 0) {
+        // remove product when quantity becomes 0
+        this.removeFromCart(productId);
+        return;
+      }
+    }
+
+    this.saveCart(items);
+    this.cartItemsSubject.next(items);
+  }
+
+  /** ✅ Remove product completely */
   removeFromCart(productId: number): void {
     const updated = this.getCart().filter(item => item.id !== productId);
     this.saveCart(updated);
     this.cartItemsSubject.next(updated);
+    console.log('❌ Removed from cart:', updated);
   }
 
-  /** ✅ Clear all cart items (used after order or logout) */
+  /** ✅ Clear entire cart */
   clearCart(): void {
     localStorage.removeItem(this.storageKey);
     this.cartItemsSubject.next([]);
   }
 
-  /** ✅ Get total amount for checkout */
+  /** ✅ Calculate total */
   getTotal(): number {
     return this.getCart().reduce((sum, item) => sum + item.price * item.quantity, 0);
   }

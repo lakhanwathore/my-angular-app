@@ -1,86 +1,177 @@
 .orders-container {
   max-width: 900px;
   margin: 2rem auto;
-  padding: 1rem;
+  padding: 0 1rem;
+  font-family: 'Roboto', sans-serif;
 
   h2 {
     text-align: center;
-    margin-bottom: 1.5rem;
     font-weight: 600;
+    color: #222;
+    margin-bottom: 1.5rem;
   }
 
   .order-card {
-    margin-bottom: 1rem;
-    padding: 1rem;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
       transform: translateY(-3px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
     }
 
+    /* 🔹 Header */
     .order-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1976d2;
+      margin-bottom: 0.6rem;
 
-      .status {
-        padding: 4px 8px;
-        border-radius: 6px;
+      .order-status {
         font-size: 0.85rem;
-        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-weight: 600;
         text-transform: capitalize;
 
-        &.pending {
-          background-color: #fff3cd;
+        &.Pending\ Payment {
+          background: #fff3cd;
           color: #856404;
         }
 
-        &.shipped {
-          background-color: #cce5ff;
-          color: #004085;
+        &.Order\ Confirmed {
+          background: #c8e6c9;
+          color: #2e7d32;
         }
 
-        &.delivered {
-          background-color: #d4edda;
+        &.Dispatched {
+          background: #bbdefb;
+          color: #1565c0;
+        }
+
+        &.Out\ for\ Delivery {
+          background: #ffe0b2;
+          color: #e65100;
+        }
+
+        &.Delivered {
+          background: #d4edda;
           color: #155724;
         }
+      }
 
-        &.cancelled {
-          background-color: #f8d7da;
-          color: #721c24;
+    }
+
+    /* 🔹 Details Section */
+    .order-details {
+      color: #444;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+
+      p {
+        margin: 3px 0;
+      }
+    }
+
+    /* 🔹 Product Preview Section */
+    .order-items-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 1rem;
+
+      .item-preview {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fafafa;
+        border-radius: 10px;
+        padding: 6px 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease, background 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+          transform: scale(1.05);
+          background: #f3f9ff;
+        }
+
+        .item-thumb {
+          width: 55px;
+          height: 55px;
+          object-fit: cover;
+          border-radius: 8px;
+          border: 1px solid #ddd;
+        }
+
+        .item-name {
+          font-size: 0.9rem;
+          font-weight: 500;
+          color: #1976d2;
+          text-decoration: underline transparent;
+          transition: text-decoration 0.2s ease;
+
+          &:hover {
+            text-decoration: underline;
+          }
         }
       }
     }
 
-    .order-details {
-      font-size: 0.95rem;
-      color: #333;
-
-      p {
-        margin: 0.3rem 0;
-      }
-    }
-
+    /* 🔹 Actions */
     .order-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      margin-top: 0.8rem;
+      margin-top: 0.5rem;
+
+      button {
+        text-transform: none;
+        font-size: 0.9rem;
+        border-radius: 6px;
+      }
     }
   }
 
   .no-orders {
     text-align: center;
     margin-top: 3rem;
+    color: #777;
 
     p {
       margin-bottom: 1rem;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+    }
+  }
+
+  /* ✅ Responsive */
+  @media (max-width: 768px) {
+    .order-card {
+      padding: 1rem;
+
+      .order-items-preview {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .order-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        button {
+          width: 100%;
+        }
+      }
     }
   }
 }
