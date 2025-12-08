@@ -2,14 +2,17 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Product } from '../models/product.model';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  private baseUrl = 'http://localhost:5000/api/products'; // 🌐 Backend API endpoint
 
-  constructor(private http: HttpClient) {}
+  
+  private baseUrl = `${environment.apiUrl}/api/products`; // 🌐 Backend API endpoint
+
+  constructor(private http: HttpClient) { }
 
   // 🟩 Fetch all products
   getAll(): Observable<Product[]> {

@@ -2,6 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from 'src/environments/environment';
+
+
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +16,7 @@ export class AuthService {
   loggedIn$ = this.loggedIn.asObservable();
 
   // ✅ API base URL
-  private baseUrl = 'http://localhost:5000/api/auth';  // adjust if needed
+  private baseUrl = `${environment.apiUrl}/api/auth`;  // adjust if needed
 
   constructor(private http: HttpClient, private router: Router) { }
 
